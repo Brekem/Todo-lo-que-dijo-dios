@@ -132,7 +132,7 @@ class ProblemCard extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'Problema que ${Edition.current.speaker} estaba tratando',
+                  Edition.current.problemTitle,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: palette.gold,
                     fontWeight: FontWeight.w600,
@@ -142,10 +142,7 @@ class ProblemCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 16),
-          Text(
-            '${Edition.current.speaker} estaba corrigiendo:',
-            style: theme.textTheme.titleMedium,
-          ),
+          Text(Edition.current.problemLead, style: theme.textTheme.titleMedium),
           const SizedBox(height: 10),
           for (final item in items)
             Padding(

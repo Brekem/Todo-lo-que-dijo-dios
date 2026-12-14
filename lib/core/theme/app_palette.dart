@@ -134,6 +134,35 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onGoldSoft: Color(0xFFF1E6CB),
   );
 
+  /// Edición «Libros Apócrifos»: pergamino antiguo, vino tinto y dorado,
+  /// como los manuscritos etíopes.
+  static const apocrifosLight = AppPalette(
+    background: Color(0xFFFCF8F1), // pergamino claro
+    parchment: Color(0xFFF4EBDD),
+    gold: Color(0xFFB0812E), // dorado
+    goldSoft: Color(0xFFF2E4C4),
+    blue: Color(0xFF6B1F24), // vino tinto
+    blueSoft: Color(0xFFF2E1DD),
+    warmGray: Color(0xFF7A6A5C),
+    ink: Color(0xFF2A1D16),
+    crimson: Color(0xFF9A3A2A),
+    glow: Color(0x33B0812E),
+  );
+
+  static const apocrifosDark = AppPalette(
+    background: Color(0xFF110B08), // noche de pergamino
+    parchment: Color(0xFF1C140F),
+    gold: Color(0xFFD9AE5C), // dorado
+    goldSoft: Color(0xFF2C2414),
+    blue: Color(0xFFE6A9A0), // rosado vino claro
+    blueSoft: Color(0xFF2A1714),
+    warmGray: Color(0xFFAE9F90),
+    ink: Color(0xFFF6EFE6),
+    crimson: Color(0xFFD27A66),
+    glow: Color(0x22D9AE5C),
+    onGoldSoft: Color(0xFFF1E6CB),
+  );
+
   /// Edición «Promesas»: celeste y dorado, cielo y luz.
   static const promesasLight = AppPalette(
     background: Color(0xFFFAFCFF), // blanco

@@ -54,7 +54,7 @@ class WelcomeScreen extends StatelessWidget {
                           delay: const Duration(milliseconds: 1100),
                           duration: const Duration(milliseconds: 1400),
                           child: Text(
-                            'Explora cada palabra pronunciada por ${Edition.current.speaker} y descubre su significado para tu vida.',
+                            Edition.current.welcomeLine,
                             style: theme.textTheme.bodyLarge?.copyWith(
                               color: palette.warmGray,
                               fontSize: 18,

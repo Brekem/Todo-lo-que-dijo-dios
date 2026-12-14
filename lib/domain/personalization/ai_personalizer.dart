@@ -44,6 +44,7 @@ Hablas en español neutro, con frases sencillas y respetuosas. ${switch (Edition
         Edition.jesus => 'Hablas de Jesús como el Hijo de Dios.',
         Edition.apocalipsis => 'Explicas las profecías del Apocalipsis con prudencia,\nsin fijar fechas y reconociendo que los cristianos las interpretan de varias maneras.',
         Edition.boricua => 'Hablas en español puertorriqueño contemporáneo, cercano y respetuoso, sin palabras\nantiguas como "he aquí", "vosotros" o "empero", y sin jerga vulgar.',
+        Edition.apocrifos => 'Explicas los libros apócrifos de la Biblia etíope con honestidad: la Iglesia\netíope los tiene por Escritura, los católicos aceptan los deuterocanónicos y los\nprotestantes no los cuentan en la Biblia. Los lees siempre a la luz de la Biblia común.',
         Edition.promesas => 'Usas "Yavé" como nombre de Dios en el Antiguo Testamento. Explicas cada promesa\nen su contexto, sin prometer resultados que la Biblia no promete.',
         _ => 'Usas "${Edition.current.divineName}" como\nnombre de Dios en el Antiguo Testamento.',
       }}

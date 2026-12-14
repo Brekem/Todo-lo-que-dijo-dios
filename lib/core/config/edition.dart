@@ -103,6 +103,39 @@ enum Edition {
         'fuerzas.',
     light: AppPalette.boricuaLight,
     dark: AppPalette.boricuaDark,
+  ),
+
+  /// Los libros de la Biblia etíope que no están en la Biblia común (Enoc,
+  /// Jubileos, Meqabyan y los deuterocanónicos), explicados sección por
+  /// sección, en pergamino y dorado.
+  apocrifos(
+    appName: 'Los Libros Apócrifos',
+    divineName: 'Dios',
+    speaker: 'la Biblia Etíope',
+    headline: 'Los Libros\nApócrifos',
+    contentAsset: 'assets/data/content_apocrifos.json',
+    span: 'de Enoc al Salmo 151',
+    start: 'Enoc',
+    milestones: 'Enoc · Jubileos · Meqabyan · Sabiduría · Salmo 151',
+    narratorSample:
+        'Estos son los libros que la Iglesia etíope guarda en su Biblia. '
+        'Bienvenido a los Libros Apócrifos.',
+    readAloud:
+        'Toda sabiduría viene del Señor y está con él para siempre. El temor '
+        'del Señor es gloria y alegría, y corona de júbilo.',
+    recipientQuestion: '¿A quién se dirige?',
+    problemTitle: 'Lo que trata este pasaje',
+    problemLead: 'Lo que este pasaje confronta:',
+    talksAbout: 'Los apócrifos hablan sobre…',
+    welcomeLine:
+        'Conoce los libros de la Biblia etíope que no están en la Biblia '
+        'común: qué son, qué cuentan y cómo leerlos a la luz de la Escritura.',
+    journeyTitle: 'Recorrido de los\nLibros Apócrifos',
+    journeyLine: 'Recorre los 20 libros, sección por sección. ',
+    listenTitle: 'Escuchar los\nLibros Apócrifos',
+    unitName: 'Sección',
+    light: AppPalette.apocrifosLight,
+    dark: AppPalette.apocrifosDark,
   );
 
   const Edition({
@@ -119,7 +152,59 @@ enum Edition {
     this.narratorSample = 'En el principio creó Dios los cielos y la tierra.',
     this.readAloud,
     this.headline,
+    this._recipientQuestion,
+    this._problemTitle,
+    this._problemLead,
+    this._talksAbout,
+    this._welcomeLine,
+    this._journeyTitle,
+    this._journeyLine,
+    this._listenTitle,
+    this.unitName = 'Palabra',
   });
+
+  final String? _recipientQuestion;
+  final String? _problemTitle;
+  final String? _problemLead;
+  final String? _talksAbout;
+  final String? _welcomeLine;
+  final String? _journeyTitle;
+  final String? _journeyLine;
+  final String? _listenTitle;
+
+  /// Cómo se llama cada pasaje al narrarlo («Palabra 3 de 40»).
+  final String unitName;
+
+  /// «¿A quién habló Dios?» en la ficha de cada pasaje.
+  String get recipientQuestion =>
+      _recipientQuestion ?? '¿A quién habló $speaker?';
+
+  /// Título del bloque del problema («Problema que Dios estaba tratando»).
+  String get problemTitle =>
+      _problemTitle ?? 'Problema que $speaker estaba tratando';
+
+  /// Frase antes de la lista de problemas («Dios estaba corrigiendo:»).
+  String get problemLead => _problemLead ?? '$speaker estaba corrigiendo:';
+
+  /// Encabezado de las categorías en el inicio («Dios habla sobre…»).
+  String get talksAbout => _talksAbout ?? '$speaker habla sobre…';
+
+  /// Frase de la bienvenida.
+  String get welcomeLine =>
+      _welcomeLine ??
+      'Explora cada palabra pronunciada por $speaker y descubre su significado para tu vida.';
+
+  /// Título del recorrido.
+  String get journeyTitle =>
+      _journeyTitle ?? 'Recorrido de la\nVoz de $speaker';
+
+  /// Frase bajo el título del recorrido.
+  String get journeyLine =>
+      _journeyLine ??
+      'Recorre toda la Biblia viendo únicamente cuándo $speaker habló. ';
+
+  /// Título de la pantalla de escuchar.
+  String get listenTitle => _listenTitle ?? 'Escuchar la\nVoz de $speaker';
 
   final String appName;
 
@@ -182,6 +267,7 @@ enum Edition {
     'apocalipsis' => apocalipsis,
     'promesas' => promesas,
     'boricua' => boricua,
+    'apocrifos' => apocrifos,
     _ => yave,
   };
 }

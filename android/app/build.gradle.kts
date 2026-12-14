@@ -70,6 +70,10 @@ android {
             dimension = "edicion"
             applicationIdSuffix = ".boricua"
         }
+        create("apocrifos") {
+            dimension = "edicion"
+            applicationIdSuffix = ".apocrifos"
+        }
     }
 
     signingConfigs {

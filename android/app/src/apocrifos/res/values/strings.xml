@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Edición «Libros Apócrifos»: los libros de la Biblia etíope que no
+         están en la Biblia común, explicados sección por sección. -->
+    <string name="app_name">Los Libros Apócrifos</string>
+</resources>

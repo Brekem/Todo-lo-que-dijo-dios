@@ -62,12 +62,12 @@ class _Timeline extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Recorrido de la\nVoz de ${Edition.current.speaker}',
+                  Edition.current.journeyTitle,
                   style: theme.textTheme.displaySmall,
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'Recorre toda la Biblia viendo únicamente cuándo ${Edition.current.speaker} habló. '
+                  '${Edition.current.journeyLine}'
                   '${read.length} de ${content.passages.length} palabras escuchadas.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: palette.warmGray,

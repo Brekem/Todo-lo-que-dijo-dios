@@ -110,10 +110,7 @@ class _ListenBody extends ConsumerWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
       children: [
-        Text(
-          'Escuchar la\nVoz de ${Edition.current.speaker}',
-          style: theme.textTheme.displaySmall,
-        ),
+        Text(Edition.current.listenTitle, style: theme.textTheme.displaySmall),
         const SizedBox(height: 10),
         Text(
           [

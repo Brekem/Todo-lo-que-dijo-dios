@@ -110,7 +110,7 @@ class _HomeBody extends ConsumerWidget {
                 ),
               ],
               const SizedBox(height: 44),
-              SectionLabel('${Edition.current.speaker} habla sobre…'),
+              SectionLabel(Edition.current.talksAbout),
               const SizedBox(height: 18),
               for (final (i, category) in content.categories.indexed) ...[
                 FadeSlideIn(

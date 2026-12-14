@@ -88,19 +88,20 @@ abstract final class Narration {
     return [
       for (final section in NarrationSection.values)
         _clean(switch (section) {
-          NarrationSection.intro => 'Palabra $position de $total. $eraTitle.',
+          NarrationSection.intro =>
+            '${Edition.current.unitName} $position de $total. $eraTitle.',
           NarrationSection.quote => [
             ?lead(p),
             for (final part in readingParts(p)) part.text,
           ].join(' '),
           NarrationSection.reference => '${spokenReference(p.reference)}.',
           NarrationSection.recipient =>
-            '¿A quién habló ${Edition.current.speaker}? A ${p.recipient}.',
+            '${Edition.current.recipientQuestion} A ${p.recipient}.',
           NarrationSection.context =>
             'Contexto histórico. ${p.historicalContext}',
           NarrationSection.situation => '¿Qué estaba pasando? ${p.situation}',
           NarrationSection.problem =>
-            'Problema que ${Edition.current.speaker} estaba tratando. ${Edition.current.speaker} estaba corrigiendo: '
+            '${Edition.current.problemTitle}. ${Edition.current.problemLead} '
                 '${p.problems.join(', ')}. ${p.problem}',
           NarrationSection.explanation =>
             'Explicación sencilla. ${p.explanation}',
@@ -120,14 +121,30 @@ abstract final class Narration {
     '2 Crónicas': 'Segundo de Crónicas',
     '1 Corintios': 'Primera de Corintios',
     '2 Corintios': 'Segunda de Corintios',
+    '1 Esdras': 'Primero de Esdras',
+    '2 Esdras': 'Segundo de Esdras',
+    '1 Meqabyan': 'Primero de Meqabyan',
+    '2 Meqabyan': 'Segundo de Meqabyan',
+    '3 Meqabyan': 'Tercero de Meqabyan',
+    '4 Baruc': 'Cuarto de Baruc',
   };
 
   static final _ref = RegExp(r'^(.+?)\s+(\d+):(.+)$');
+  static final _chapters = RegExp(r'^(.+?)\s+(\d+)(?:-(\d+))?$');
 
   /// "Génesis 12:1-2" → "Génesis, capítulo 12, versículos 1 al 2".
   static String spokenReference(String reference) {
     final m = _ref.firstMatch(reference);
-    if (m == null) return reference;
+    if (m == null) {
+      // "Enoc 6-11" → "Enoc, capítulos 6 al 11" (libros explicados por
+      // capítulos, sin versículos).
+      final c = _chapters.firstMatch(reference);
+      if (c == null) return reference;
+      final book = _books[c[1]!] ?? c[1]!;
+      return c[3] == null
+          ? '$book, capítulo ${c[2]}'
+          : '$book, capítulos ${c[2]} al ${c[3]}';
+    }
     final book = _books[m[1]!] ?? m[1]!;
     final verses = m[3]!.replaceAll(' ', '');
     final many = verses.contains('-') || verses.contains(',');

@@ -502,7 +502,7 @@ class _RecipientCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '¿A quién habló ${Edition.current.speaker}?',
+                      Edition.current.recipientQuestion,
                       style: theme.textTheme.labelMedium,
                     ),
                     const SizedBox(height: 4),

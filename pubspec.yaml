@@ -3,7 +3,7 @@ description: "Todo lo que Dios Dijo: todas las palabras que Yavé pronunció en 
 publish_to: 'none'
 
 # versionName+versionCode para Google Play. Incrementa el número tras "+" en cada subida.
-version: 3.77.0+86
+version: 3.78.0+87
 
 environment:
   sdk: ^3.13.4
@@ -65,6 +65,9 @@ flutter:
     - path: assets/data/biblia_rv1909.json
       flavors:
         - boricua
+    - path: assets/data/content_apocrifos.json
+      flavors:
+        - apocrifos
     - assets/audio/
 
   fonts:
