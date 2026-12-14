@@ -12,12 +12,10 @@ ContentBundle loadApocrifos() => ContentBundle.fromJson(
       as Map<String, dynamic>,
 );
 
-/// "Enoc 6-11" → (6, 11); "Enoc 12" → (12, 12).
-(int, int) chapters(String reference) {
-  final m = RegExp(r' (\d+)(?:-(\d+))?$').firstMatch(reference)!;
-  final a = int.parse(m.group(1)!);
-  return (a, int.parse(m.group(2) ?? m.group(1)!));
-}
+/// El texto completo de los 20 libros, tal como lo guarda el proyecto.
+final Map<String, dynamic> texto = jsonDecode(
+  File('tool/apocrifos/texto_etiope.json').readAsStringSync(),
+) as Map<String, dynamic>;
 
 void main() {
   final apo = loadApocrifos();
@@ -54,24 +52,41 @@ void main() {
     }
   });
 
-  test('Enoc está explicado completo, del capítulo 1 al 108, sin huecos', () {
-    final enoc = apo.byEra('enoc').skip(1).toList();
-    expect(enoc, isNotEmpty);
-    var next = 1;
-    for (final p in enoc) {
-      final (a, b) = chapters(p.reference);
-      expect(a, next, reason: p.reference);
-      next = b + 1;
+  test('los 20 libros se leen completos, cada versículo una sola vez', () {
+    for (final era in apo.eras) {
+      // Todos los textos del libro, en orden.
+      final expected = <String>[
+        for (final ch in texto[era.id] as List)
+          for (final v in ch as List) (v as List)[2] as String,
+      ];
+      final seen = [
+        for (final p in apo.byEra(era.id).skip(1))
+          for (final v in p.verses) v.text,
+      ];
+      expect(seen, expected, reason: era.title);
     }
-    expect(next, 109);
   });
 
-  test('cada sección está escrita y explicada a mano', () {
+  test('Enoc tiene 40 estudios o más, escritos a mano', () {
+    final studies = apo.byEra('enoc').skip(1).where((p) => p.curated);
+    expect(studies.length, greaterThanOrEqualTo(40));
+    expect(apo.byEra('enoc').skip(1).every((p) => p.curated), isTrue);
+  });
+
+  test('lo que aún no tiene estudio se lee como lectura completa', () {
+    final jubileos = apo.byEra('jubileos').skip(1).toList();
+    expect(jubileos.first.curated, isFalse);
+    expect(
+      jubileos.first.situation,
+      startsWith('Lectura completa de Jubileos 1'),
+    );
+  });
+
+  test('cada estudio está escrito y explicado a mano', () {
     final archaic = RegExp(r'\b(he aquí|vosotros|empero|mas)\b');
     for (final p in apo.passages) {
-      expect(p.curated, isTrue, reason: p.id);
       expect(p.quote, isNotEmpty, reason: p.id);
-      expect(p.verses.single.text.length, greaterThan(100), reason: p.id);
+      expect(p.verses.first.text.length, greaterThan(20), reason: p.id);
       expect(p.explanation.length, greaterThan(150), reason: p.id);
       expect(p.prayer.trim(), endsWith('Amén.'), reason: p.id);
       expect(
@@ -87,8 +102,10 @@ void main() {
     }
   });
 
-  test('Enoc 1-5 recuerda que Judas cita a Enoc', () {
-    final p = apo.passages.firstWhere((p) => p.reference == 'Enoc 1-5');
+  test('Enoc 1 recuerda que Judas cita a Enoc', () {
+    final p = apo.passages.firstWhere((p) => p.reference == 'Enoc 1');
+    expect(p.verses.length, 9);
+    expect(p.verses.last.text, contains('santos'));
     expect(p.explanation, contains('Judas 14-15'));
   });
 
