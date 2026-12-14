@@ -136,6 +136,21 @@ enum Edition {
     unitName: 'Sección',
     light: AppPalette.apocrifosLight,
     dark: AppPalette.apocrifosDark,
+  ),
+
+  /// Audiolibro: los mismos 20 libros, leídos completos de corrido, sin
+  /// versículos ni estudios. Una app liviana de una sola pantalla.
+  audiolibro(
+    appName: 'Audiolibro Apócrifos',
+    divineName: 'Dios',
+    speaker: 'la Biblia Etíope',
+    headline: 'Audiolibro\nApócrifos',
+    contentAsset: 'assets/data/audiolibro_apocrifos.json',
+    span: 'de Enoc al Salmo 151',
+    start: 'Enoc',
+    milestones: 'Enoc · Jubileos · Meqabyan · Sabiduría · Salmo 151',
+    light: AppPalette.apocrifosLight,
+    dark: AppPalette.apocrifosDark,
   );
 
   const Edition({
@@ -256,6 +271,9 @@ enum Edition {
   /// lectura (solo la Biblia Boricua).
   bool get hasFullBible => this == boricua;
 
+  /// El audiolibro: una sola pantalla que lee los libros de corrido.
+  bool get isAudiobook => this == audiolibro;
+
   /// Solo la edición completa recibe actualizaciones del contenido por
   /// internet (traen todas las palabras con «Yavé»).
   bool get syncsContent => this == yave;
@@ -268,6 +286,7 @@ enum Edition {
     'promesas' => promesas,
     'boricua' => boricua,
     'apocrifos' => apocrifos,
+    'audiolibro' => audiolibro,
     _ => yave,
   };
 }

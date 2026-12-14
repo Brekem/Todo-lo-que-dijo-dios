@@ -74,6 +74,10 @@ android {
             dimension = "edicion"
             applicationIdSuffix = ".apocrifos"
         }
+        create("audiolibro") {
+            dimension = "edicion"
+            applicationIdSuffix = ".audiolibro"
+        }
     }
 
     signingConfigs {

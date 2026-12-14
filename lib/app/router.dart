@@ -15,6 +15,7 @@ import '../features/stats/stats_screen.dart';
 import '../features/welcome/welcome_screen.dart';
 import '../core/config/edition.dart';
 import '../features/assistant/assistant_screen.dart';
+import '../features/audiobook/audiobook_screen.dart';
 import '../features/bible/bible_screen.dart';
 import '../features/bible/bible_search_screen.dart';
 import '../features/bible/chapter_screen.dart';
@@ -77,7 +78,15 @@ CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) =>
       ),
     );
 
-GoRouter createRouter() => GoRouter(
+GoRouter createRouter() => Edition.current.isAudiobook
+    ? GoRouter(
+        routes: [
+          GoRoute(path: '/', builder: (_, _) => const AudiobookScreen()),
+        ],
+      )
+    : _createRouter();
+
+GoRouter _createRouter() => GoRouter(
   navigatorKey: _rootKey,
   initialLocation: Routes.welcome,
   routes: [

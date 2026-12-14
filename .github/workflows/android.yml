@@ -102,6 +102,12 @@ jobs:
       - name: APK Libros Apócrifos
         run: flutter build apk --flavor apocrifos --release --obfuscate --split-debug-info=build/symbols-apocrifos
 
+      # Audiolibro Apócrifos: los mismos 20 libros leídos completos de
+      # corrido, en una app liviana de una sola pantalla.
+      # Es otra app (com.brekem.todoloquediosdijo.audiolibro).
+      - name: APK Audiolibro Apócrifos
+        run: flutter build apk --flavor audiolibro --release --obfuscate --split-debug-info=build/symbols-audiolibro
+
       - name: App Bundle Biblia Boricua (Google Play)
         run: flutter build appbundle --flavor boricua --release --obfuscate --split-debug-info=build/symbols-boricua
 
@@ -118,6 +124,7 @@ jobs:
           cp build/app/outputs/flutter-apk/app-promesas-release.apk Promesas-de-la-Biblia.apk
           cp build/app/outputs/flutter-apk/app-boricua-release.apk Biblia-Boricua.apk
           cp build/app/outputs/flutter-apk/app-apocrifos-release.apk Los-Libros-Apocrifos.apk
+          cp build/app/outputs/flutter-apk/app-audiolibro-release.apk Audiolibro-Apocrifos.apk
           # "2.0.0+2" → "2.0.0"; "3.0.0-dev.1+3" → "3.0.0-dev.1"
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           echo "name=$VERSION" >> "$GITHUB_OUTPUT"
@@ -163,6 +170,11 @@ jobs:
             libros de la Biblia etíope que no están en la Biblia común (Enoc,
             Jubileos, Meqabyan, Tobías, Judit, Sabiduría y más), explicados
             sección por sección, en pergamino y dorado.
+
+            **Audiolibro-Apocrifos.apk** es el «Audiolibro Apócrifos»: los
+            mismos 20 libros leídos completos de corrido, capítulo tras
+            capítulo, sin versículos ni estudios. Una app liviana de una sola
+            pantalla que sigue leyendo con la pantalla apagada.
           files: |
             Todo-lo-que-Dios-Dijo.apk
             Todo-lo-que-Jehova-Dijo.apk
@@ -171,6 +183,7 @@ jobs:
             Promesas-de-la-Biblia.apk
             Biblia-Boricua.apk
             Los-Libros-Apocrifos.apk
+            Audiolibro-Apocrifos.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -183,6 +196,7 @@ jobs:
             build/app/outputs/flutter-apk/app-promesas-release.apk
             build/app/outputs/flutter-apk/app-boricua-release.apk
             build/app/outputs/flutter-apk/app-apocrifos-release.apk
+            build/app/outputs/flutter-apk/app-audiolibro-release.apk
 
       - uses: actions/upload-artifact@v4
         with:

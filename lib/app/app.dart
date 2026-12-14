@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/config/app_config.dart';
+import '../core/config/edition.dart';
+import '../features/audiobook/audiobook_controller.dart';
 import '../core/theme/app_theme.dart';
 import '../domain/listening/listening_background.dart';
 import 'providers.dart';
@@ -29,7 +31,11 @@ class _AppState extends ConsumerState<TodoLoQueDiosDijoApp> {
   Widget build(BuildContext context) {
     // La lectura sigue con la pantalla apagada o en otra app (servicio de
     // reproducción de Android, con su notificación).
-    ref.watch(listeningBackgroundProvider);
+    ref.watch(
+      Edition.current.isAudiobook
+          ? audiobookBackgroundProvider
+          : listeningBackgroundProvider,
+    );
     final themeMode = ref.watch(themeModeProvider);
     final textScale = ref.watch(textScaleProvider);
     return MaterialApp.router(

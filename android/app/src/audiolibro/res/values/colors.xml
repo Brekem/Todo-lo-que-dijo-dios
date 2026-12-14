@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Edición «Libros Apócrifos»: pergamino, vino tinto y dorado. -->
+    <color name="ic_launcher_background">#6B1F24</color>
+    <color name="launch_background">#FCF8F1</color>
+</resources>

@@ -15,7 +15,8 @@ final kSearchHints = [
     Edition.apocalipsis => 'Buscar: Babilonia, el Cordero…',
     Edition.promesas => 'Buscar una promesa: paz, fuerzas…',
     Edition.boricua => 'Buscar un estudio: ansiedad, perdón, fe…',
-    Edition.apocrifos => 'Buscar: Enoc, vigilantes, Judit…',
+    Edition.apocrifos ||
+    Edition.audiolibro => 'Buscar: Enoc, vigilantes, Judit…',
     _ => 'Buscar por personaje: Moisés, Elías…',
   },
   'Buscar sobre el miedo…',
