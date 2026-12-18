@@ -173,7 +173,9 @@ jobs:
 
             **Biblia-Etiope.apk** es la «Biblia Etíope»: los 88 libros del
             canon etíope leídos completos de corrido, capítulo tras
-            capítulo, como un audiolibro, sin versículos ni estudios. Una app liviana de una sola
+            capítulo, como un audiolibro, sin versículos ni estudios. Texto de
+            «La Biblia Etíope en JSON», del Ingeniero Oseas Nahun Montalvo
+            Rogel (github.com/Sherlock182/biblia-etiope-json). Una app liviana de una sola
             pantalla que sigue leyendo con la pantalla apagada.
           files: |
             Todo-lo-que-Dios-Dijo.apk

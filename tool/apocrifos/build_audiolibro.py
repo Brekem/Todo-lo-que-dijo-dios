@@ -28,8 +28,11 @@ def main(src):
     books = json.loads(Path(src).read_text(encoding='utf-8'))['libros']
     out = {
         'titulo': 'Biblia Etíope',
-        'credito': 'Texto de «La Biblia Etíope en JSON», de Oseas Nahun Montalvo Rogel '
-                   '(github.com/Sherlock182/biblia-etiope-json).',
+        'credito': 'Texto de «La Biblia Etíope en JSON», desarrollado por el Ingeniero '
+                   'Oseas Nahun Montalvo Rogel (github.com/Sherlock182/biblia-etiope-json). '
+                   'Es el mismo texto de su app Biblioteca Digital, con errores de '
+                   'traducción corregidos y 1, 2 y 3 Meqabyan traducidos de nuevo desde '
+                   'el original. Gracias, Ingeniero Montalvo.',
         'libros': [
             {'clave': f'l{i + 1}', 'nombre': SHORT.get(b['nombre'], b['nombre']),
              'capitulos': [' '.join(clean(v['texto']) for v in ch['versiculos'])

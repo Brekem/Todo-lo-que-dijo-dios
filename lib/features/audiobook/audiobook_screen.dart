@@ -54,6 +54,14 @@ class _Body extends ConsumerWidget {
                     color: colors.onSurfaceVariant,
                   ),
                 ),
+                const SizedBox(height: 6),
+                Text(
+                  'Texto: Ing. Oseas Nahun Montalvo Rogel '
+                  '(La Biblia Etíope en JSON). Créditos completos al final.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: colors.onSurfaceVariant,
+                  ),
+                ),
                 const SizedBox(height: 20),
                 _Player(library: library),
                 const SizedBox(height: 24),
