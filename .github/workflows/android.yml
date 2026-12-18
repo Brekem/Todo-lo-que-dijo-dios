@@ -102,10 +102,10 @@ jobs:
       - name: APK Libros Apócrifos
         run: flutter build apk --flavor apocrifos --release --obfuscate --split-debug-info=build/symbols-apocrifos
 
-      # Audiolibro Apócrifos: los mismos 20 libros leídos completos de
+      # Biblia Etíope: los 88 libros del canon etíope leídos completos de
       # corrido, en una app liviana de una sola pantalla.
       # Es otra app (com.brekem.todoloquediosdijo.audiolibro).
-      - name: APK Audiolibro Apócrifos
+      - name: APK Biblia Etíope
         run: flutter build apk --flavor audiolibro --release --obfuscate --split-debug-info=build/symbols-audiolibro
 
       - name: App Bundle Biblia Boricua (Google Play)
@@ -124,7 +124,7 @@ jobs:
           cp build/app/outputs/flutter-apk/app-promesas-release.apk Promesas-de-la-Biblia.apk
           cp build/app/outputs/flutter-apk/app-boricua-release.apk Biblia-Boricua.apk
           cp build/app/outputs/flutter-apk/app-apocrifos-release.apk Los-Libros-Apocrifos.apk
-          cp build/app/outputs/flutter-apk/app-audiolibro-release.apk Audiolibro-Apocrifos.apk
+          cp build/app/outputs/flutter-apk/app-audiolibro-release.apk Biblia-Etiope.apk
           # "2.0.0+2" → "2.0.0"; "3.0.0-dev.1+3" → "3.0.0-dev.1"
           VERSION=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
           echo "name=$VERSION" >> "$GITHUB_OUTPUT"
@@ -171,9 +171,9 @@ jobs:
             Jubileos, Meqabyan, Tobías, Judit, Sabiduría y más), explicados
             sección por sección, en pergamino y dorado.
 
-            **Audiolibro-Apocrifos.apk** es el «Audiolibro Apócrifos»: los
-            mismos 20 libros leídos completos de corrido, capítulo tras
-            capítulo, sin versículos ni estudios. Una app liviana de una sola
+            **Biblia-Etiope.apk** es la «Biblia Etíope»: los 88 libros del
+            canon etíope leídos completos de corrido, capítulo tras
+            capítulo, como un audiolibro, sin versículos ni estudios. Una app liviana de una sola
             pantalla que sigue leyendo con la pantalla apagada.
           files: |
             Todo-lo-que-Dios-Dijo.apk
@@ -183,7 +183,7 @@ jobs:
             Promesas-de-la-Biblia.apk
             Biblia-Boricua.apk
             Los-Libros-Apocrifos.apk
-            Audiolibro-Apocrifos.apk
+            Biblia-Etiope.apk
 
       - uses: actions/upload-artifact@v4
         with:

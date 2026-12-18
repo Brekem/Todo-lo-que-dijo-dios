@@ -69,16 +69,16 @@ Future<ProviderContainer> _container(_Tts tts) async {
 }
 
 void main() {
-  test('el audiolibro tiene los 20 libros completos, sin versículos', () {
+  test('la Biblia Etíope tiene los 88 libros completos, sin versículos', () {
     final library = AudioLibrary.fromJson(
       jsonDecode(File(Edition.audiolibro.contentAsset).readAsStringSync())
           as Map<String, dynamic>,
     );
-    expect(library.books.length, 20);
-    expect(library.books.first.name, 'Enoc');
-    expect(library.books.first.chapters.length, 108);
-    expect(library.books.last.name, 'Salmo 151');
-    expect(library.books.fold<int>(0, (n, b) => n + b.chapters.length), 380);
+    expect(library.books.length, 88);
+    expect(library.books.first.name, 'Génesis');
+    expect(library.books.first.chapters.length, 50);
+    expect(library.books.map((b) => b.name), contains('Enoc'));
+    expect(library.books.fold<int>(0, (n, b) => n + b.chapters.length), 1702);
     expect(library.credit, contains('Oseas Nahun Montalvo Rogel'));
     expect(Edition.audiolibro.isAudiobook, isTrue);
     expect(Edition.apocrifos.isAudiobook, isFalse);

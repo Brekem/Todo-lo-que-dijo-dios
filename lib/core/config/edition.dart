@@ -138,17 +138,17 @@ enum Edition {
     dark: AppPalette.apocrifosDark,
   ),
 
-  /// Audiolibro: los mismos 20 libros, leídos completos de corrido, sin
-  /// versículos ni estudios. Una app liviana de una sola pantalla.
+  /// Biblia Etíope: el canon etíope completo (88 libros), leído de corrido
+  /// como un audiolibro, sin versículos ni estudios. Una app liviana de una
+  /// sola pantalla.
   audiolibro(
-    appName: 'Audiolibro Apócrifos',
+    appName: 'Biblia Etíope',
     divineName: 'Dios',
     speaker: 'la Biblia Etíope',
-    headline: 'Audiolibro\nApócrifos',
-    contentAsset: 'assets/data/audiolibro_apocrifos.json',
-    span: 'de Enoc al Salmo 151',
-    start: 'Enoc',
-    milestones: 'Enoc · Jubileos · Meqabyan · Sabiduría · Salmo 151',
+    headline: 'Biblia\nEtíope',
+    contentAsset: 'assets/data/audiolibro_etiope.json',
+    span: 'de Génesis a Enoc',
+    milestones: 'Génesis · Salmos · Evangelios · Enoc · Jubileos',
     light: AppPalette.apocrifosLight,
     dark: AppPalette.apocrifosDark,
   );

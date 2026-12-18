@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Audiolibro Apócrifos: los 20 libros de la Biblia etíope que no están
-         en la Biblia común, leídos completos de corrido. -->
-    <string name="app_name">Audiolibro Apócrifos</string>
+    <!-- Biblia Etíope: los 88 libros del canon etíope, leídos completos de
+         corrido como un audiolibro. -->
+    <string name="app_name">Biblia Etíope</string>
 </resources>

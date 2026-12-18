@@ -47,8 +47,8 @@ class _Body extends ConsumerWidget {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Los 20 libros de la Biblia etíope que no están en la Biblia '
-                  'común, leídos completos de corrido. Toca un libro para '
+                  'La Biblia etíope completa: los 88 libros de su canon, '
+                  'leídos de corrido como un audiolibro. Toca un libro para '
                   'escucharlo.',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: colors.onSurfaceVariant,
